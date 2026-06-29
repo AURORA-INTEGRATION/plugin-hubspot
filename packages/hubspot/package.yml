@@ -1,0 +1,6 @@
+name: hubspot
+version: 1.0.0
+description: HubSpot CRM — contacts create/search via the CRM v3 API (private app token).
+hidden: true
+dependencies:
+  - httpx

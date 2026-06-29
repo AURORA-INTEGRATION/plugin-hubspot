@@ -1,0 +1,22 @@
+kind: python_service
+id: common.connectors.hubspot.search
+name: HubSpot — Search contacts
+description: Search contacts with a filter (property/operator/value).
+script: connectors/hubspot/operations/search/search.py
+input:
+  hubspot_alias: { type: string, required: true, description: HubSpot connector instance alias. }
+  property: { type: string, required: true, description: Property name to filter (e.g. email). }
+  operator: { type: string, required: false, default: EQ, description: Operator (EQ, CONTAINS_TOKEN, GTE...). }
+  value: { type: string, required: true, description: Value to match. }
+  limit: { type: integer, required: false, default: 10, description: Max results. }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Search response with results array. }
+ui:
+  mode: form
+  operation: search
+  fields:
+    - { name: property, label: Property, type: text, required: true }
+    - { name: operator, label: Operator, type: text }
+    - { name: value, label: Value, type: text, required: true }
+    - { name: limit, label: Limit, type: number, default: 10 }

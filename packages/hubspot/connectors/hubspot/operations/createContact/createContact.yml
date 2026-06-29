@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.hubspot.createContact
+name: HubSpot — Create contact
+description: Create a CRM contact from a properties object (email, firstname, ...).
+script: connectors/hubspot/operations/createContact/createContact.py
+input:
+  hubspot_alias: { type: string, required: true, description: HubSpot connector instance alias. }
+  properties: { type: object, required: true, description: Contact properties (email, firstname, lastname, phone...). }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Created contact (id, properties). }
+ui:
+  mode: form
+  operation: createContact
+  fields:
+    - { name: properties, label: Properties, type: keyvalue, required: true }

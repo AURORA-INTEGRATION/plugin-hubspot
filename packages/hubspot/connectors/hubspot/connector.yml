@@ -1,0 +1,23 @@
+kind: connector
+id: common.connectors.hubspot
+type: hubspot
+name: HubSpot
+description: HubSpot CRM — contacts create/search via the CRM v3 API (private app token).
+icon: Contact
+fields:
+  access_token:
+    type: string
+    required: true
+    secret: true
+    description: HubSpot private app access token.
+    placeholder: "pat-..."
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/hubspot/client.py
+operations:
+  - common.connectors.hubspot.createContact
+  - common.connectors.hubspot.search
+ui:
+  color: "#ff7a59"
+  group: CRM
+  menu: HubSpot
